@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Специальные операции (City)</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script defer src="js/special.js?v=1"></script>
+    <style>
+        .special-nav {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .special-nav a {
+            padding: 8px 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        
+        .special-nav a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .special-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+        }
+        
+        .special-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .special-card:hover {
+            box-shadow: 0 4px 12px rgba(16, 24, 40, 0.08);
+            border-color: var(--primary);
+        }
+        
+        .special-card h3 {
+            margin: 0 0 12px;
+            font-size: 16px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .special-card .icon {
+            font-size: 20px;
+        }
+        
+        .special-card p {
+            margin: 0 0 12px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        
+        .special-card .form-row {
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        
+        .special-card .form-row label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .special-card .form-row input,
+        .special-card .form-row select {
+            padding: 10px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            background: #ffffff;
+            color: var(--text);
+            font-family: inherit;
+            transition: all 0.2s ease;
+            outline: none;
+            height: 40px;
+        }
+        
+        .special-card .form-row input[type="number"] {
+            font-size: 14px;
+        }
+        
+        .special-card .form-row input::placeholder {
+            color: #9ca3af;
+        }
+        
+        .special-card .form-row input:hover,
+        .special-card .form-row select:hover {
+            border-color: #c4b5fd;
+            background: #fafafa;
+        }
+        
+        .special-card .form-row input:focus,
+        .special-card .form-row select:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+        
+        .special-card button {
+            width: 100%;
+            margin-top: auto;
+            margin-bottom: 0;
+        }
+        
+        .result-block {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 12px;
+            max-height: 220px;
+            overflow-y: auto;
+            color: var(--text-muted);
+            font-family: 'Courier New', monospace;
+            line-height: 1.5;
+            margin-top: 12px;
+        }
+        
+        .result-block:empty {
+            display: none;
+        }
+        
+        .special-info {
+            background: linear-gradient(135deg, #e7f5ff 0%, #f0f9ff 100%);
+            border: 1px solid #b3d9ff;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            font-size: 13px;
+            color: #004085;
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>⚡ Специальные операции</h1>
+    <button class="back-button" onclick="window.location.href='index.html'">&#8592; Главная</button>
+</header>
+
+<main>
+
+    <div class="special-nav">
+        <a href="index.html">🏠 Главная</a>
+        <a href="cities.html">🏘️ Города</a>
+    </div>
+
+    <div id="specialGlobalError" class="error" style="display:none;"></div>
+
+    <div class="special-grid">
+
+        <div class="special-card">
+            <h3><span class="icon">1️⃣</span> Город с минимальным id</h3>
+            <p>Найти город с самым маленьким идентификатором</p>
+            <button class="primary" id="btnMinId">🔍 Найти</button>
+            <pre id="resultMinId" class="result-block"></pre>
+        </div>
+
+        <div class="special-card">
+            <h3><span class="icon">👑</span> Город с максимальным capital</h3>
+            <p style="margin-bottom: 8px;">Приоритет: true &gt; false &gt; null</p>
+            <button class="primary" id="btnMaxCapital">👁️ Показать</button>
+            <pre id="resultMaxCapital" class="result-block"></pre>
+        </div>
+
+        <div class="special-card">
+            <h3><span class="icon">📊</span> Города с губернатором</h3>
+            <p>Посчитать города по имени губернатора</p>
+            <div class="form-row">
+                <label for="inputGovernorName">Имя gubinator:</label>
+                <input id="inputGovernorName" type="text" placeholder="точное совпадение (без учета регистра)">
+                <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">
+                    Имя не может быть пустым
+                </div>
+            </div>
+            <button class="primary" id="btnCountByGovernor">📈 Посчитать</button>
+            <pre id="resultCountByGovernor" class="result-block"></pre>
+        </div>
+
+        <div class="special-card">
+            <h3><span class="icon">🚚</span> Переселение между городами</h3>
+            <p>Переселить всё население из одного города в другой</p>
+            <div class="form-row">
+                <label for="inputId1">Из города:</label>
+                <select id="inputId1">
+                    <option value="">-- Загрузка... --</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <label for="inputId2">В город:</label>
+                <select id="inputId2">
+                    <option value="">-- Загрузка... --</option>
+                </select>
+            </div>
+            <button class="danger" id="btnRelocate">🔥 Переселить</button>
+            <pre id="resultRelocate" class="result-block"></pre>
+        </div>
+
+        <div class="special-card">
+            <h3><span class="icon">👥</span> Эвакуация столицы</h3>
+            <p>Переселить 50% жителей столицы в 3 города с наименьшим населением</p>
+            <div class="special-info">
+                ⚠️ Внимание: это может серьёзно повлиять на распределение населения!
+            </div>
+            <button class="danger" id="btnRelocateHalf">⚡ Выполнить эвакуацию</button>
+            <pre id="resultRelocateHalf" class="result-block"></pre>
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

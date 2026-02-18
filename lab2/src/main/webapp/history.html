@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>История импорта - Информационная система: Города</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .history-container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        .nav-links {
+            margin-bottom: 20px;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            margin-right: 10px;
+            padding: 8px 15px;
+            background-color: #2196F3;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover {
+            background-color: #0b7dda;
+        }
+
+        .auth-form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            display: inline-block;
+            margin-right: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 200px;
+        }
+
+        .btn-auth {
+            background-color: #2196F3;
+            color: white;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-auth:hover {
+            background-color: #0b7dda;
+        }
+
+        .btn-logout {
+            background-color: #f44336;
+            color: white;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        .btn-logout:hover {
+            background-color: #da190b;
+        }
+
+        .current-user {
+            background-color: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .current-user.active {
+            display: block;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .history-table thead {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .history-table th {
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .history-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .history-table tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .status-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-failed {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-in-progress {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            background-color: white;
+            border-radius: 4px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+            display: none;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="history-container">
+    <div class="nav-links">
+        <a href="index.html">← На главную</a>
+        <a href="cities.html">Города</a>
+        <a href="import.html">Импорт данных</a>
+    </div>
+
+    <h1>История импорта</h1>
+
+    <div class="auth-form">
+        <div class="form-group">
+            <label for="username">Имя пользователя:</label>
+            <input type="text" id="username" placeholder="Введите имя пользователя">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Пароль:</label>
+            <input type="password" id="password" placeholder="Введите пароль">
+        </div>
+
+        <button class="btn-auth" onclick="authenticate()">Вход</button>
+        <button class="btn-logout" onclick="logout()" style="display: none;" id="logoutBtn">Выход</button>
+    </div>
+
+    <div class="current-user" id="currentUser">
+        <strong>Вошли как:</strong> <span id="usernameBadge"></span>
+        <span id="roleInfo" style="margin-left: 20px;"></span>
+    </div>
+
+    <div class="error-message" id="errorMessage"></div>
+
+    <div id="historyContent" style="display: none;">
+        <div class="loading" id="loading" style="display: none;">Загрузка данных...</div>
+        <div class="empty-message" id="emptyMessage" style="display: none;">История операций не найдена</div>
+        <table class="history-table" id="historyTable" style="display: none;">
+            <thead>
+            <tr>
+                <th>ID операции</th>
+                <th>Статус</th>
+                <th>Пользователь</th>
+                <th>Время начала</th>
+                <th>Время окончания</th>
+                <th>Добавлено объектов</th>
+                <th>Сообщение об ошибке</th>
+            </tr>
+            </thead>
+            <tbody id="historyTableBody">
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    let currentUser = null;
+    let isAdmin = false;
+
+    function authenticate() {
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        if (!username || !password) {
+            showError('Пожалуйста, введите имя пользователя и пароль');
+            return;
+        }
+
+        const credentials = btoa(username + ':' + password);
+
+        fetch('/lab2/api/import-history/', {
+            method: 'GET',
+            headers: {
+                'Authorization': 'Bearer ' + credentials
+            }
+        })
+            .then(response => {
+                if (response.ok) {
+                    currentUser = username;
+                    localStorage.setItem('currentUser', username);
+                    localStorage.setItem('credentials', credentials);
+                    showAuthSuccess();
+                    loadHistory(credentials);
+                } else if (response.status === 401) {
+                    showError('Неверное имя пользователя или пароль');
+                } else {
+                    showError('Ошибка при аутентификации');
+                }
+            })
+            .catch(error => showError('Ошибка сети: ' + error.message));
+    }
+
+    function showAuthSuccess() {
+        document.getElementById('username').style.display = 'none';
+        document.getElementById('password').style.display = 'none';
+        document.getElementById('username').parentElement.style.display = 'none';
+        document.getElementById('password').parentElement.style.display = 'none';
+
+        const logoutBtn = document.getElementById('logoutBtn');
+        logoutBtn.style.display = 'inline-block';
+
+        const currentUserDiv = document.getElementById('currentUser');
+        currentUserDiv.classList.add('active');
+        document.getElementById('usernameBadge').textContent = currentUser;
+
+        document.querySelector('button.btn-auth').style.display = 'none';
+
+        loadHistory(localStorage.getItem('credentials'));
+    }
+
+    function logout() {
+        currentUser = null;
+        localStorage.removeItem('currentUser');
+        localStorage.removeItem('credentials');
+        location.reload();
+    }
+
+    function loadHistory(credentials) {
+        const loading = document.getElementById('loading');
+        loading.style.display = 'block';
+        document.getElementById('historyContent').style.display = 'block';
+
+        fetch('/lab2/api/import-history/', {
+            method: 'GET',
+            headers: {
+                'Authorization': 'Bearer ' + credentials
+            }
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Ошибка при загрузке истории');
+                }
+                return response.json();
+            })
+            .then(data => {
+                loading.style.display = 'none';
+                displayHistory(data);
+            })
+            .catch(error => {
+                loading.style.display = 'none';
+                showError('Ошибка при загрузке истории: ' + error.message);
+            });
+    }
+
+    function displayHistory(operations) {
+        const emptyMessage = document.getElementById('emptyMessage');
+        const historyTable = document.getElementById('historyTable');
+        const tableBody = document.getElementById('historyTableBody');
+
+        if (!operations || operations.length === 0) {
+            emptyMessage.style.display = 'block';
+            historyTable.style.display = 'none';
+            return;
+        }
+
+        historyTable.style.display = 'table';
+        emptyMessage.style.display = 'none';
+        tableBody.innerHTML = '';
+
+        operations.forEach(op => {
+            const row = document.createElement('tr');
+            
+            const statusClass = 'status-' + op.status.toLowerCase();
+            const createdCount = op.createdCount !== null ? op.createdCount : '-';
+            const errorMsg = op.errorMessage || '-';
+            const endTime = op.endTime ? formatDateTime(op.endTime) : '-';
+            
+            row.innerHTML = `
+                <td>${op.id}</td>
+                <td><span class="status-badge ${statusClass}">${translateStatus(op.status)}</span></td>
+                <td>${op.user.username}</td>
+                <td>${formatDateTime(op.startTime)}</td>
+                <td>${endTime}</td>
+                <td>${createdCount}</td>
+                <td title="${errorMsg}">${truncateText(errorMsg, 50)}</td>
+            `;
+            tableBody.appendChild(row);
+        });
+    }
+
+    function formatDateTime(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleString('ru-RU');
+    }
+
+    function translateStatus(status) {
+        const statusMap = {
+            'SUCCESS': 'Успешно',
+            'FAILED': 'Ошибка',
+            'IN_PROGRESS': 'В процессе'
+        };
+        return statusMap[status] || status;
+    }
+
+    function truncateText(text, maxLength) {
+        return text && text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
+    }
+
+    function showError(message) {
+        const errorDiv = document.getElementById('errorMessage');
+        errorDiv.textContent = message;
+        errorDiv.classList.add('active');
+        setTimeout(() => {
+            errorDiv.classList.remove('active');
+        }, 5000);
+    }
+
+    // Check if user was already logged in
+    window.addEventListener('load', () => {
+        const savedUser = localStorage.getItem('currentUser');
+        const savedCredentials = localStorage.getItem('credentials');
+        
+        if (savedUser && savedCredentials) {
+            currentUser = savedUser;
+            showAuthSuccess();
+        }
+    });
+</script>
+
+</body>
+</html>

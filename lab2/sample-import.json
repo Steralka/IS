@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Москва",
+    "coordinates": {
+      "x": 37.6,
+      "y": 55.7
+    },
+    "area": 2511,
+    "population": 12600000,
+    "establishment_date": "1147-04-04",
+    "capital": true,
+    "metersAboveSeaLevel": 120.0,
+    "climate": "HUMIDCONTINENTAL",
+    "government": "OLIGARCHY",
+    "standardOfLiving": "HIGH",
+    "governor": {
+      "name": "Сергей Собянин"
+    }
+  },
+  {
+    "name": "Санкт-Петербург",
+    "coordinates": {
+      "x": 30.3,
+      "y": 59.9
+    },
+    "area": 1431,
+    "population": 5372000,
+    "establishment_date": "1703-05-27",
+    "capital": false,
+    "metersAboveSeaLevel": 3.0,
+    "climate": "SUBARCTIC",
+    "government": "OLIGARCHY",
+    "standardOfLiving": "VERY_HIGH",
+    "governor": {
+      "name": "Александр Беглов"
+    }
+  },
+  {
+    "name": "Казань",
+    "coordinates": {
+      "x": 49.1,
+      "y": 55.8
+    },
+    "area": 2140,
+    "population": 1308000,
+    "establishment_date": "1005-01-01",
+    "capital": false,
+    "metersAboveSeaLevel": 63.0,
+    "climate": "HUMIDCONTINENTAL",
+    "government": "DIARCHY",
+    "standardOfLiving": "HIGH",
+    "governor": {
+      "name": "Руслан Минниханов"
+    }
+  },
+  {
+    "name": "Новосибирск",
+    "coordinates": {
+      "x": 83.1,
+      "y": 55.0
+    },
+    "area": 5065,
+    "population": 1657000,
+    "establishment_date": "1893-01-01",
+    "capital": false,
+    "metersAboveSeaLevel": 118.0,
+    "climate": "STEPPE",
+    "government": "PUPPET_STATE",
+    "standardOfLiving": "HIGH",
+    "governor": {
+      "name": "Анатолий Локоть"
+    }
+  },
+  {
+    "name": "Екатеринбург",
+    "coordinates": {
+      "x": 60.6,
+      "y": 56.8
+    },
+    "area": 1939,
+    "population": 1495000,
+    "establishment_date": "1723-11-18",
+    "capital": false,
+    "metersAboveSeaLevel": 282.0,
+    "climate": "HUMIDCONTINENTAL",
+    "government": "DICTATORSHIP",
+    "standardOfLiving": "HIGH",
+    "governor": {
+      "name": "Евгений Куйвашев"
+    }
+  }
+]

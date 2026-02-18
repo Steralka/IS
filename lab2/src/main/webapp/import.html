@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Импорт данных - Информационная система: Города</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .import-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input[type="text"],
+        .form-group input[type="password"],
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .btn-upload {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn-upload:hover {
+            background-color: #45a049;
+        }
+        
+        .btn-upload:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        .status-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .status-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .status-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .info-box {
+            background-color: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .nav-links {
+            margin-bottom: 20px;
+        }
+        
+        .nav-links a {
+            display: inline-block;
+            margin-right: 10px;
+            padding: 8px 15px;
+            background-color: #2196F3;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        
+        .nav-links a:hover {
+            background-color: #0b7dda;
+        }
+    </style>
+</head>
+<body>
+
+<div class="import-container">
+    <div class="nav-links">
+        <a href="index.html">← На главную</a>
+        <a href="cities.html">Города</a>
+        <a href="history.html">История импорта</a>
+    </div>
+
+    <h1>Импорт городов из JSON файла</h1>
+
+    <div class="info-box">
+        <strong>Формат JSON файла:</strong> Файл должен содержать массив объектов городов.
+        <a href="#example" onclick="showExample()">Просмотреть пример</a>
+    </div>
+
+    <form id="importForm">
+        <div class="form-group">
+            <label for="username">Имя пользователя:</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Пароль:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+
+        <div class="form-group">
+            <label for="file">Выберите JSON файл для импорта:</label>
+            <input type="file" id="file" name="file" accept=".json" required>
+        </div>
+
+        <button type="submit" class="btn-upload" id="uploadBtn">Загрузить файл</button>
+    </form>
+
+    <div class="status-message" id="statusMessage"></div>
+
+    <div id="exampleContainer" style="display: none; margin-top: 30px; background-color: white; padding: 15px; border-radius: 4px;">
+        <h3>Пример JSON файла:</h3>
+        <pre id="exampleContent"></pre>
+    </div>
+</div>
+
+<script>
+    const exampleData = [
+        {
+            "name": "Санкт-Петербург",
+            "coordinates": {
+                "x": 30.3,
+                "y": 59
+            },
+            "area": 1431,
+            "population": 5372144,
+            "establishmentDate": null,
+            "capital": false,
+            "metersAboveSeaLevel": 3.0,
+            "climate": "HUMIDCONTINENTAL",
+            "government": "DICTATORSHIP",
+            "standardOfLiving": "HIGH",
+            "governor": {
+                "name": "Александр Беглов"
+            }
+        }
+    ];
+
+    function showExample() {
+        const container = document.getElementById('exampleContainer');
+        container.style.display = container.style.display === 'none' ? 'block' : 'none';
+        document.getElementById('exampleContent').textContent = JSON.stringify(exampleData, null, 2);
+    }
+
+    document.getElementById('importForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        const fileInput = document.getElementById('file');
+        const file = fileInput.files[0];
+
+        if (!file) {
+            showStatus('Пожалуйста, выберите файл', 'error');
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('file', file);
+
+        const uploadBtn = document.getElementById('uploadBtn');
+        uploadBtn.disabled = true;
+        uploadBtn.textContent = 'Загрузка...';
+
+        try {
+            const credentials = btoa(username + ':' + password);
+            const response = await fetch('/lab2/api/import/upload', {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Bearer ' + credentials
+                },
+                body: formData
+            });
+
+            let data;
+            const contentType = response.headers.get('content-type');
+            if (contentType && contentType.includes('application/json')) {
+                data = await response.json();
+            } else {
+                const text = await response.text();
+                showStatus('Ошибка сервера: неверный ответ (' + response.status + '). ' + text.substring(0, 100), 'error');
+                return;
+            }
+
+            if (response.ok) {
+                showStatus('Импорт успешно завершен! Добавлено объектов: ' + (data.createdCount || 0), 'success');
+                document.getElementById('importForm').reset();
+                setTimeout(() => {
+                    window.location.href = 'history.html';
+                }, 2000);
+            } else {
+                showStatus('Ошибка: ' + (data.error || 'Неизвестная ошибка'), 'error');
+            }
+        } catch (error) {
+            showStatus('Ошибка при загрузке файла: ' + error.message, 'error');
+        } finally {
+            uploadBtn.disabled = false;
+            uploadBtn.textContent = 'Загрузить файл';
+        }
+    });
+
+    function showStatus(message, type) {
+        const statusDiv = document.getElementById('statusMessage');
+        statusDiv.textContent = message;
+        statusDiv.className = 'status-message ' + type;
+    }
+</script>
+
+</body>
+</html>
