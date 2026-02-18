@@ -1,0 +1,63 @@
+package ru.itmo.db;
+
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.persistence.EntityManager;
+import ru.itmo.model.Human;
+import ru.itmo.util.JPAUtil;
+
+import java.util.List;
+
+@ApplicationScoped
+public class HumanRepository {
+
+    public List<Human> findAll() {
+        EntityManager em = JPAUtil.em();
+        try {
+            return em.createQuery("select h from Human h order by h.name", Human.class)
+                    .getResultList();
+        } finally {
+            em.close();
+        }
+    }
+
+    public Human findById(Long id) {
+        EntityManager em = JPAUtil.em();
+        try {
+            return em.find(Human.class, id);
+        } finally {
+            em.close();
+        }
+    }
+
+    public Human save(Human human) {
+        EntityManager em = JPAUtil.em();
+        try {
+            em.getTransaction().begin();
+            Human merged = em.merge(human);
+            em.getTransaction().commit();
+            return merged;
+        } catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) em.getTransaction().rollback();
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
+
+    public void delete(Long id) {
+        EntityManager em = JPAUtil.em();
+        try {
+            em.getTransaction().begin();
+            Human managed = em.find(Human.class, id);
+            if (managed != null) {
+                em.remove(managed);
+            }
+            em.getTransaction().commit();
+        } catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) em.getTransaction().rollback();
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
+}

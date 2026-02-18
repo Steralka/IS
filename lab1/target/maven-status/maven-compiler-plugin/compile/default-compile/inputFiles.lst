@@ -1,0 +1,17 @@
+/home/rapiratik/Downloads/city_lab/lab/src/main/java/ru/itmo/service/CityService.java
+/home/rapiratik/Downloads/city_lab/lab/src/main/java/ru/itmo/model/Coordinates.java
+/home/rapiratik/Downloads/city_lab/lab/src/main/java/ru/itmo/db/CityRepository.java
+/home/rapiratik/Downloads/city_lab/lab/src/main/java/ru/itmo/web/HumanServlet.java
+/home/rapiratik/Downloads/city_lab/lab/src/main/java/ru/itmo/web/AppInitializer.java
+/home/rapiratik/Downloads/city_lab/lab/src/main/java/ru/itmo/model/StandardOfLiving.java
+/home/rapiratik/Downloads/city_lab/lab/src/main/java/ru/itmo/web/SpecialOperationsServlet.java
+/home/rapiratik/Downloads/city_lab/lab/src/main/java/ru/itmo/web/CityServlet.java
+/home/rapiratik/Downloads/city_lab/lab/src/main/java/ru/itmo/util/JPAUtil.java
+/home/rapiratik/Downloads/city_lab/lab/src/main/java/ru/itmo/App.java
+/home/rapiratik/Downloads/city_lab/lab/src/main/java/ru/itmo/model/Climate.java
+/home/rapiratik/Downloads/city_lab/lab/src/main/java/ru/itmo/model/util/ZonedDateTimeConverter.java
+/home/rapiratik/Downloads/city_lab/lab/src/main/java/ru/itmo/model/Human.java
+/home/rapiratik/Downloads/city_lab/lab/src/main/java/ru/itmo/db/HumanRepository.java
+/home/rapiratik/Downloads/city_lab/lab/src/main/java/ru/itmo/model/Government.java
+/home/rapiratik/Downloads/city_lab/lab/src/main/java/ru/itmo/websocket/UpdatesEndpoint.java
+/home/rapiratik/Downloads/city_lab/lab/src/main/java/ru/itmo/model/City.java

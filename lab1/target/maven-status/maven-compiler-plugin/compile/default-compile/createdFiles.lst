@@ -1,0 +1,17 @@
+ru/itmo/web/SpecialOperationsServlet.class
+ru/itmo/model/StandardOfLiving.class
+ru/itmo/model/util/ZonedDateTimeConverter.class
+ru/itmo/web/AppInitializer.class
+ru/itmo/db/HumanRepository.class
+ru/itmo/App.class
+ru/itmo/web/HumanServlet.class
+ru/itmo/model/Climate.class
+ru/itmo/model/City.class
+ru/itmo/util/JPAUtil.class
+ru/itmo/model/Coordinates.class
+ru/itmo/db/CityRepository.class
+ru/itmo/web/CityServlet.class
+ru/itmo/websocket/UpdatesEndpoint.class
+ru/itmo/service/CityService.class
+ru/itmo/model/Government.class
+ru/itmo/model/Human.class
